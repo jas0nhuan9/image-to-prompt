@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>反推提示詞 — 設定</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 40px 20px;
+      font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background: #15151f; color: #e8e8f0; display: flex; justify-content: center;
+    }
+    .card {
+      width: 100%; max-width: 520px; background: #1e1e2e; border: 1px solid #34344a;
+      border-radius: 14px; padding: 28px;
+    }
+    h1 { font-size: 20px; margin: 0 0 6px; }
+    .sub { color: #b8b8d0; font-size: 13px; margin: 0 0 24px; line-height: 1.6; }
+    .sub a { color: #c4a8ff; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 18px 0 6px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #44445e;
+      background: #15151f; color: #e8e8f0; font-size: 14px;
+    }
+    input:focus, select:focus { outline: none; border-color: #9d7cff; }
+    .row { display: flex; gap: 10px; margin-top: 24px; }
+    button {
+      padding: 10px 16px; border: none; border-radius: 8px; font-size: 14px;
+      font-weight: 600; cursor: pointer;
+    }
+    .btn-primary { background: #9d7cff; color: #1a1a28; }
+    .btn-primary:hover { background: #b29bff; }
+    .btn-secondary { background: #34344a; color: #e8e8f0; }
+    .btn-secondary:hover { background: #44445e; }
+    .status { margin-top: 16px; font-size: 13px; min-height: 18px; }
+    .status.ok { color: #8bffb0; }
+    .status.err { color: #ff9d9d; }
+    .status.info { color: #b8b8d0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>設定</h1>
+    <p class="sub">
+      請輸入你的 Gemini API Key。可至
+      <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>
+      免費取得。金鑰僅儲存在本機瀏覽器中。
+    </p>
+
+    <label for="apiKey">Gemini API Key</label>
+    <input type="password" id="apiKey" placeholder="AIza..." autocomplete="off" />
+
+    <label for="model">模型</label>
+    <select id="model">
+      <option value="gemini-2.5-flash">gemini-2.5-flash（推薦，快速）</option>
+      <option value="gemini-2.5-pro">gemini-2.5-pro（分析更詳盡）</option>
+    </select>
+
+    <div class="row">
+      <button class="btn-primary" id="btn-save">儲存</button>
+      <button class="btn-secondary" id="btn-test">測試連線</button>
+    </div>
+    <div class="status info" id="status"></div>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
